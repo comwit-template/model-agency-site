@@ -1,0 +1,15 @@
+import type { Meta, StoryObj } from '@storybook/nextjs-vite'
+import { sampleData } from '../../../src/lib/sample-site'
+import Page from '../../../src/services/app/page/model-detail'
+
+const [{ id }] = sampleData.talents
+const meta = {
+  id: 'app-model-detail',
+  title: '사용자/모델 상세',
+  component: Page,
+  parameters: { nextjs: { navigation: { pathname: `/models/${id}`, segments: [['id', id]] } } },
+} satisfies Meta<typeof Page>
+
+export default meta
+type Story = StoryObj<typeof meta>
+export const Default: Story = { name: '기본' }

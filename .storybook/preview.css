@@ -7,4 +7,17 @@
 
 :root {
   --font-pretendard: 'Storybook Pretendard';
+  --font-geist: 'Storybook Geist';
+  --font-geist-mono: 'Storybook Geist Mono';
+}
+
+@font-face {
+  font-family: 'Storybook Geist';
+  src: url('../src/app/fonts/GeistVariable.woff2') format('woff2');
+  font-weight: 100 900;
+}
+@font-face {
+  font-family: 'Storybook Geist Mono';
+  src: url('../src/app/fonts/GeistMonoVariable.woff2') format('woff2');
+  font-weight: 100 900;
 }

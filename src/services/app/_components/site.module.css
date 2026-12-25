@@ -1,0 +1,155 @@
+/* 모든 고객 화면이 함께 쓰는 틀. */
+.site {
+  --gutter: 28px;
+  --bar: 52px;
+  --thin: 250;
+  display: flex;
+  min-height: 100dvh;
+  flex-direction: column;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-geist), var(--font-pretendard), sans-serif;
+  font-size: 15px;
+  letter-spacing: -0.01em;
+  line-height: 1.7;
+  word-break: keep-all;
+}
+.site main {
+  flex: 1;
+}
+
+.bar {
+  position: sticky;
+  z-index: 30;
+  top: 0;
+  display: flex;
+  height: var(--bar);
+  align-items: center;
+  justify-content: space-between;
+  background: var(--paper);
+  padding: 0 var(--gutter);
+}
+/* 필름 가장자리에 찍힌 글씨처럼 쓴다. */
+.brand {
+  display: flex;
+  height: 44px;
+  align-items: center;
+  font-family: var(--font-geist-mono), var(--font-pretendard), monospace;
+  font-size: 12.5px;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.nav {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-right: -10px;
+}
+.nav a {
+  position: relative;
+  display: flex;
+  height: 44px;
+  align-items: center;
+  font-size: 14px;
+  padding: 0 10px;
+  white-space: nowrap;
+}
+.nav a:not(.picks)::after {
+  position: absolute;
+  height: 1px;
+  background: currentColor;
+  content: '';
+  inset: auto 10px 9px;
+  scale: 0 1;
+  transform-origin: left;
+  transition: scale 0.25s;
+}
+.nav a[aria-current='page']::after,
+.nav a:hover::after {
+  scale: 1 1;
+}
+.nav .picks {
+  gap: 9px;
+}
+.count {
+  position: relative;
+  display: grid;
+  width: 30px;
+  height: 22px;
+  font-family: var(--font-geist-mono), monospace;
+  font-size: 13px;
+  line-height: 1;
+  place-items: center;
+}
+
+.footer {
+  display: grid;
+  color: var(--mute);
+  font-size: 13px;
+  gap: 14px 40px;
+  grid-template-columns: 1fr auto;
+  margin-top: clamp(96px, 12vw, 180px);
+  padding: 28px var(--gutter) 32px;
+}
+.footer address {
+  display: flex;
+  flex-wrap: wrap;
+  font-style: normal;
+  gap: 0 20px;
+}
+.footer a:hover {
+  color: var(--ink);
+}
+.sample {
+  grid-column: 1 / -1;
+}
+
+@media (max-width: 800px) {
+  .site {
+    --gutter: 18px;
+    --bar: 50px;
+  }
+  .nav {
+    gap: 0;
+    margin-right: -8px;
+  }
+  .nav a {
+    padding: 0 8px;
+  }
+  .nav a:not(.picks)::after {
+    inset-inline: 8px;
+  }
+  .nav .picks {
+    gap: 5px;
+  }
+  .footer {
+    display: block;
+    margin-top: 96px;
+    padding-bottom: 28px;
+  }
+  .footer > * + * {
+    margin-top: 12px;
+  }
+}
+@media (max-width: 370px) {
+  .site {
+    --gutter: 14px;
+  }
+  .brand {
+    letter-spacing: 0.08em;
+  }
+  .nav a {
+    font-size: 13.5px;
+    padding: 0 6px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .site *,
+  .site *::before,
+  .site *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}

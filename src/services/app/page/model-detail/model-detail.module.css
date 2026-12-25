@@ -1,0 +1,208 @@
+.profile {
+  display: grid;
+  min-height: calc(100svh - var(--bar));
+  align-items: stretch;
+  gap: clamp(28px, 4vw, 72px);
+  grid-template-columns: auto minmax(0, 1fr);
+  padding-right: var(--gutter);
+}
+.portrait {
+  position: relative;
+  width: min(50vw, calc((100svh - var(--bar)) * 0.8));
+  min-width: 420px;
+  align-self: start;
+}
+.portrait img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+}
+.portrait .ring {
+  inset: 2% 10% 22%;
+  width: 80%;
+  height: 76%;
+}
+.facts {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding-bottom: 28px;
+}
+.facts h1 {
+  font-size: clamp(48px, 7.2vw, 128px);
+  font-weight: var(--thin);
+  letter-spacing: -0.055em;
+  line-height: 0.95;
+  margin: 12px 0 auto -0.05em;
+}
+.facts h1 span {
+  display: block;
+  font-size: 17px;
+  font-weight: 400;
+  letter-spacing: -0.01em;
+  line-height: 1.5;
+  margin: 20px 0 32px 0.3em;
+}
+.facts dl {
+  display: grid;
+  max-width: 620px;
+  gap: 0 32px;
+  grid-template-columns: 1fr 1fr;
+}
+.facts dl > div {
+  display: flex;
+  justify-content: space-between;
+  border-top: 1px solid var(--hair);
+  gap: 16px;
+  padding: 9px 0;
+}
+.facts dt,
+.facts p span {
+  color: var(--mute);
+}
+.facts dd {
+  text-align: right;
+}
+.facts dd[data-number] {
+  font-family: var(--font-geist-mono), monospace;
+}
+.facts p {
+  max-width: 620px;
+  border-top: 1px solid var(--hair);
+  padding-top: 9px;
+}
+.facts p span {
+  margin-right: 20px;
+}
+.actions {
+  display: flex;
+  max-width: 620px;
+  align-items: center;
+  gap: 24px;
+  margin-top: 28px;
+}
+.actions button {
+  height: 60px;
+  flex: 1;
+  border: 1px solid var(--ink);
+  border-radius: 0;
+  background: var(--ink);
+  color: #fff;
+  font-size: 16px;
+}
+.actions button[aria-pressed='true'] {
+  background: transparent;
+  color: var(--ink);
+}
+.actions a {
+  display: grid;
+  height: 60px;
+  flex: 1;
+  background: var(--ink);
+  color: #fff;
+  font-size: 16px;
+  place-items: center;
+}
+
+.film {
+  --s: clamp(200px, 23vw, 380px);
+  margin-top: clamp(40px, 6vw, 110px);
+}
+.last {
+  display: grid;
+  align-items: end;
+  gap: clamp(28px, 4vw, 72px);
+  grid-template-columns: 1fr;
+  margin-top: clamp(64px, 9vw, 160px);
+  padding: 0 var(--gutter);
+}
+.last[data-full] {
+  grid-template-columns: minmax(0, 6fr) minmax(0, 6fr);
+}
+.last > img {
+  width: 100%;
+  height: auto;
+}
+.last a {
+  display: grid;
+  justify-items: start;
+}
+.last a > span {
+  color: var(--mute);
+}
+.last a img {
+  width: clamp(130px, 16vw, 260px);
+  height: auto;
+  margin: 12px 0 18px;
+}
+.last strong {
+  font-size: clamp(34px, 5vw, 84px);
+  font-weight: var(--thin);
+  letter-spacing: -0.045em;
+  line-height: 1.05;
+}
+.missing {
+  padding: 18svh var(--gutter);
+}
+.missing h1 {
+  font-size: clamp(30px, 4vw, 56px);
+  font-weight: var(--thin);
+  letter-spacing: -0.04em;
+}
+.missing a {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  text-decoration: underline;
+  text-underline-offset: 6px;
+}
+
+@media (max-width: 800px) {
+  .profile {
+    display: block;
+    min-height: 0;
+    padding: 0;
+  }
+  .portrait {
+    width: 100%;
+    min-width: 0;
+  }
+  .facts {
+    padding: 22px var(--gutter) 0;
+  }
+  .facts h1 {
+    font-size: 58px;
+    margin-top: 0;
+  }
+  .facts h1 span {
+    font-size: 16px;
+    margin: 12px 0 24px 0.3em;
+  }
+  .facts dl {
+    gap: 0 22px;
+  }
+  .actions {
+    gap: 10px;
+  }
+  .last,
+  .last[data-full] {
+    grid-template-columns: 1fr;
+    padding: 0;
+  }
+  .last a {
+    padding: 12px var(--gutter) 0;
+  }
+}
+/* 낮은 휴대폰 화면에서도 이름이 첫 화면에 걸린다. */
+@media (max-width: 800px) and (max-height: 600px) {
+  .portrait img {
+    aspect-ratio: 1;
+    object-position: 50% 12%;
+  }
+  .portrait .ring {
+    inset: 2% 12% 8%;
+    width: 76%;
+    height: 90%;
+  }
+}

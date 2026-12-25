@@ -1,0 +1,19 @@
+.crew {
+  padding-top: clamp(110px, 13vw, 220px);
+}
+.crew h2 {
+  font-size: clamp(34px, 5.4vw, 92px);
+  font-weight: var(--thin);
+  letter-spacing: -0.045em;
+  line-height: 1.22;
+  padding: 0 var(--gutter);
+  white-space: pre-line;
+}
+.crew picture {
+  display: block;
+  margin-top: clamp(40px, 5vw, 84px);
+}
+.crew img {
+  width: 100%;
+  height: auto;
+}

@@ -1,0 +1,124 @@
+.page {
+  display: grid;
+  align-items: start;
+  gap: 0 clamp(40px, 6vw, 110px);
+  grid-template-columns: minmax(0, 6fr) minmax(0, 6fr);
+  padding: clamp(28px, 4vw, 64px) var(--gutter) 0;
+}
+.page h1 {
+  font-size: clamp(34px, 5.4vw, 92px);
+  font-weight: var(--thin);
+  grid-column: 1 / -1;
+  letter-spacing: -0.045em;
+  line-height: 1.15;
+  margin-bottom: clamp(28px, 4vw, 64px);
+}
+.page h1 span {
+  font-family: var(--font-geist-mono), monospace;
+  font-size: 0.42em;
+  font-weight: 300;
+  letter-spacing: 0;
+  vertical-align: 0.9em;
+}
+.list {
+  display: grid;
+  gap: 36px 20px;
+  grid-template-columns: 1fr 1fr;
+}
+/* 홀수면 첫 사람을 크게 뽑는다. */
+.list li:first-child:nth-last-child(odd) {
+  --wide: 3.4;
+  grid-column: 1 / -1;
+}
+.print {
+  position: relative;
+  display: block;
+  background: var(--film);
+}
+.print img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
+  object-position: 50% 30%;
+}
+.print .ring {
+  --wax-width: var(--wide, 5.5);
+  inset: 3% 4%;
+  width: 92%;
+  height: 94%;
+}
+.list p {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  column-gap: 12px;
+  margin-top: 8px;
+}
+.list strong {
+  width: 100%;
+  font-size: 24px;
+  font-weight: 300;
+  letter-spacing: -0.035em;
+  line-height: 1.3;
+}
+.height {
+  font-family: var(--font-geist-mono), monospace;
+}
+.list button {
+  height: 32px;
+  color: var(--mute);
+  font-size: 14px;
+  margin-left: auto;
+  text-decoration: underline;
+  text-underline-offset: 5px;
+}
+.page .form {
+  max-width: none;
+}
+.date {
+  display: flex;
+  align-items: flex-end;
+  gap: 20px;
+}
+.date > button:last-child {
+  position: relative;
+  min-height: 48px;
+  flex-shrink: 0;
+  font-size: 19px;
+  font-weight: 350;
+  padding: 0 16px;
+}
+.empty {
+  min-height: 46svh;
+}
+.empty p {
+  font-size: 19px;
+}
+.empty a {
+  display: inline-flex;
+  min-height: 48px;
+  align-items: center;
+  text-decoration: underline;
+  text-underline-offset: 6px;
+}
+.sent {
+  padding: clamp(28px, 4vw, 64px) var(--gutter) 0;
+}
+
+@media (max-width: 800px) {
+  .page {
+    display: block;
+  }
+  .list {
+    gap: 24px 12px;
+    margin-bottom: 56px;
+  }
+  .list strong {
+    font-size: 21px;
+  }
+  .date > button:last-child {
+    font-size: 17px;
+    padding: 0 10px;
+  }
+}

@@ -2,16 +2,32 @@
 @import "tw-animate-css";
 @import "./comwit-tokens.css";
 
-/* Project theme: override comwit-tokens.css L0 values here, without editing components.
+/* 사이트의 색: 흰 인화지, 검은 필름, 빨간 색연필 한 자루. 사진은 흑백이다. 다른 색으로 만들 때 여기부터 바꾼다. */
+:root {
+  --brand: #0d0d0d;
+  --brand-foreground: #ffffff;
+  --brand-strong: #000000;
+  --brand-ink: #0d0d0d;
+  --brand-surface: #f1f1f0;
+  --radius-scale: 0.2;
 
-   :root {
-     --brand: #0b68ba;         Buttons, links, focus, and selection
-     --brand-strong: #08528f;  Hover
-     --radius-scale: 0.6;     Scale all radii
-   }
+  /* 인화지, 글자, 덜 중요한 글자, 가는 선, 필름, 필름 가장자리 글씨, 색연필 */
+  --paper: #ffffff;
+  --ink: #0d0d0d;
+  --mute: #6b6b6b;
+  --hair: #0d0d0d1f;
+  --film: #0b0b0b;
+  --edge: #b9b4a8;
+  --wax: #d8261c;
+}
 
-   Put global element rules (button, h1, etc.) in @layer base. Unlayered rules
-   override Tailwind utilities and silently alter press states, focus rings, and fonts. */
+@theme inline {
+  --color-paper: var(--paper);
+  --color-ink: var(--ink);
+  --color-mute: var(--mute);
+  --color-hair: var(--hair);
+  --color-wax: var(--wax);
+}
 
 @layer base {
   /* Always reserve the page scrollbar's space so layouts keep the same width whether or
