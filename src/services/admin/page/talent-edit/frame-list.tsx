@@ -9,7 +9,7 @@ import { AddPhotos, PhotoField } from '@/services/admin/_components'
 type Frame = TalentInput['frames'][number]
 const MAX = 36
 
-/** 필름 칸. 첫 화면에 넣을 칸과 처음에 동그라미를 칠 칸을 고른다. */
+/** 필름 칸. 첫 화면에 넣을 칸과 우선 노출할 칸을 고른다. */
 export function FrameList({
   frames,
   onChange,
@@ -47,7 +47,7 @@ export function FrameList({
                 checked={frame.mark}
                 onCheckedChange={(checked) => replace(index, { mark: checked === true })}
               />
-              동그라미
+              우선 노출
             </label>
             <Button
               variant="ghost"

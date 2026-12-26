@@ -51,7 +51,7 @@ export default function AboutPage() {
               </li>
             ))}
           </ol>
-          <Link href="/">필름에서 고르기</Link>
+          <Link href="/">섭외 후보 고르기</Link>
         </section>
       ) : null}
     </div>

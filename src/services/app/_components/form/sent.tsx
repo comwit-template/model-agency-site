@@ -8,10 +8,15 @@ import { useInquiry, type SentInquiry } from '@/services/app/state/inquiry'
 import styles from './form.module.css'
 
 const { form, label } = siteCopy
+const received = {
+  casting: '섭외 문의를 접수했습니다',
+  apply: '지원서를 접수했습니다',
+  contact: '일반 문의를 접수했습니다',
+}
 const answers = {
-  casting: '모델의 일정을 확인하고 적어 주신 연락처로 답할게요.',
-  apply: '천천히 읽어 보고 적어 주신 연락처로 답할게요.',
-  contact: '읽어 보고 적어 주신 연락처로 답할게요.',
+  casting: '모델별 촬영 가능 일정을 확인한 뒤 기재하신 연락처로 답변드립니다. 섭외는 아직 확정되지 않았습니다.',
+  apply: '지원서를 검토한 뒤 기재하신 연락처로 답변드립니다.',
+  contact: '문의 내용을 확인한 뒤 기재하신 연락처로 답변드립니다.',
 } as const
 
 function rowsOf(input: InquiryInput): [string, string][] {
@@ -57,16 +62,16 @@ export function Sent({ sent }: { sent: SentInquiry }) {
   return (
     <div className={styles.sent}>
       <h2 ref={title} tabIndex={-1}>
-        {sampleSite ? '이렇게 접수돼요' : '잘 받았어요'}
+        {sampleSite ? '입력 내용 확인' : received[input.kind]}
       </h2>
       <p>
         {sampleSite
-          ? '견본 사이트라 실제로 접수되지 않았어요. 적은 내용은 이 브라우저에만 남아 있어요.'
+          ? '실제로 접수되지 않았습니다. 입력 내용은 이 브라우저에만 남습니다.'
           : answers[input.kind]}
       </p>
       {failedPhotos ? (
         <p role="alert" className={styles.error}>
-          사진 {failedPhotos}장은 올리지 못했어요. 연락드릴 때 보내 주세요.
+          사진 {failedPhotos}장을 {sampleSite ? '읽지 못했습니다.' : '첨부하지 못했습니다. 연락드릴 때 보내 주세요.'}
         </p>
       ) : null}
       <dl>

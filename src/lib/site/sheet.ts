@@ -36,7 +36,7 @@ export function contactSheet(talents: TalentView[]): SheetFrame[] {
   )
     .flat()
     .slice(0, HOME_FRAMES)
-  // 동그라미는 맨 앞 하나만 보여 준다.
+  // 우선 노출은 맨 앞 한 칸만 적용한다.
   const mark = line.findIndex(({ marked }) => marked)
 
   const short = Math.floor(line.length / FILM_ROWS)

@@ -25,6 +25,6 @@ export const Sent: Story = {
     await userEvent.click(canvas.getByLabelText(consent.label))
     await userEvent.click(canvas.getByRole('button', { name: submit.contact }))
     await expect(inquiry.create).toHaveBeenCalled()
-    await expect(await canvas.findByText('잘 받았어요')).toBeVisible()
+    await expect(await canvas.findByText('일반 문의를 접수했습니다')).toBeVisible()
   },
 }

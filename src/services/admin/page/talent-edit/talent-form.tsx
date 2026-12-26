@@ -170,7 +170,7 @@ export function TalentForm({ talent }: { talent: TalentView | null }) {
 
       <AdminSection
         title="필름"
-        description="쉬는 모습을 가로 3:2 사진으로 넣어 주세요. “첫 화면”을 켠 칸이 홈의 필름 다섯 줄에 들어가고, “동그라미”를 켠 칸에는 처음 온 손님에게 빨간 동그라미를 쳐서 보여 줘요."
+        description="가로 3:2 사진 중 ‘첫 화면’을 선택한 사진을 홈에 표시합니다. ‘우선 노출’을 여러 장 선택하면 홈 필름 순서상 첫 사진 한 장만 앞에 배치합니다."
       >
         <FrameList frames={draft.frames} onChange={(frames) => patch({ frames })} />
       </AdminSection>

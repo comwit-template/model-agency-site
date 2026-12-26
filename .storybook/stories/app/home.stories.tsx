@@ -26,9 +26,10 @@ export const Circled: Story = {
     const frame = await canvas.findByRole('button', {
       name: `${talent.name}, ${talent.height}cm, ${number}번 칸`,
     })
+    await expect(frame.querySelector('svg')).toBeNull()
     await userEvent.click(frame)
     await expect(frame).toHaveAttribute('aria-pressed', 'true')
-    const tray = await canvas.findByRole('link', { name: new RegExp(`${siteCopy.label.picks} 보기`) })
+    const tray = await canvas.findByRole('link', { name: new RegExp(siteCopy.label.casting) })
     await waitFor(() => expect(tray).toBeVisible())
     await userEvent.click(frame)
     await expect(frame).toHaveAttribute('aria-pressed', 'false')

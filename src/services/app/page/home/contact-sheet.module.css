@@ -12,8 +12,15 @@
 .film svg path {
   animation-delay: 0s;
 }
-.sheet:not(:has([aria-pressed='true'])) .film svg path {
-  animation-delay: 1s;
+.hint {
+  display: none;
+}
+@media (max-width: 640px) {
+  .hint {
+    display: block;
+    padding: 0 var(--gutter) 10px;
+    font-size: 14px;
+  }
 }
 @keyframes develop {
   from {
@@ -26,7 +33,7 @@
     padding: 0;
   }
   /* 처음에는 서른두 칸까지만. 추리면 맞는 칸을 모두 보여 준다. */
-  .sheet:not([data-filtered]) .film li:nth-child(n + 33) {
+  .sheet:not([data-filtered]) .film li:nth-child(n + 33):not([data-featured]) {
     display: none;
   }
 }

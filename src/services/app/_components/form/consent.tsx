@@ -1,5 +1,6 @@
 'use client'
 
+import { sampleSite } from '@/lib/site-mode'
 import { Checkbox } from '@/lib/components/ui/checkbox'
 import { siteCopy, type InquiryKind } from '@/lib/site'
 import { FieldGroup } from './field-group'
@@ -44,6 +45,7 @@ export function Consent({
       <Agree checked={checked} onChange={onChange}>
         {consent.label}
       </Agree>
+      {sampleSite ? <p className={styles.quiet}>실제 접수 시 적용하는 개인정보 수집·이용 안내입니다.</p> : null}
       <dl className={styles.terms}>
         {consent.rows[kind].map(([label, value]) => (
           <div key={label}>
@@ -52,7 +54,9 @@ export function Consent({
           </div>
         ))}
       </dl>
-      <p className={styles.quiet}>{consent.note}</p>
+      <p className={styles.quiet}>
+        {sampleSite ? '실제 개인정보는 입력하지 마세요.' : consent.note}
+      </p>
     </FieldGroup>
   )
 }

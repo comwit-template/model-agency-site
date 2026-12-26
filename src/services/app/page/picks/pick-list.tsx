@@ -28,10 +28,10 @@ export function PickList({ picked }: { picked: { talent: TalentView; number: num
               <Button
                 variant="plain"
                 size="none"
-                aria-label={`${name} 빼기`}
+                aria-label={`${name} 섭외 후보에서 제외`}
                 onClick={() => sheet.actions.remove(id)}
               >
-                빼기
+                제외
               </Button>
             </p>
           </li>

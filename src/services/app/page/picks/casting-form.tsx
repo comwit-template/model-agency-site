@@ -73,7 +73,7 @@ export function CastingForm({ talents }: { talents: TalentView[] }) {
       </FieldGroup>
       <FieldGroup
         name="fields"
-        label={copy.fields.label}
+        label={`${copy.fields.label} (${copy.fields.hint})`}
         error={errors.fields}
       >
         <Choices

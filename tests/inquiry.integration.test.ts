@@ -105,7 +105,7 @@ it('숨긴 모델, 없어진 분야, 지난 날짜로는 섭외를 받지 않는
   await talentRepository.update(first.id, { ...rest, published: false })
   await expect(inquiry.create(casting, [])).rejects.toThrow('후보를 다시')
   const alone = { ...casting, talents: [second.id] }
-  await expect(inquiry.create({ ...alone, fields: ['없는 분야'] }, [])).rejects.toThrow('바뀌었어요')
+  await expect(inquiry.create({ ...alone, fields: ['없는 분야'] }, [])).rejects.toThrow('촬영 분야가 변경')
   await expect(inquiry.create({ ...alone, date: '2020-01-01' }, [])).rejects.toThrow('지난 날짜')
   await inquiry.create({ ...alone, date: kstToday() }, [])
   expect((await adminInquiry.findAll(every, page)).total).toBe(1)

@@ -36,7 +36,7 @@ export function FilmFrame({
   talent,
   number,
   picked,
-  marked = false,
+  featured = false,
   off = false,
   eager = false,
   style,
@@ -46,8 +46,8 @@ export function FilmFrame({
   /** 1부터 센다. */
   number: number
   picked: boolean
-  /** 처음 온 손님에게 보여 주는 동그라미. 후보에 넣은 것은 아니다. */
-  marked?: boolean
+  /** 첫 화면에 우선 노출할 사진. */
+  featured?: boolean
   /** 추린 조건에 맞지 않는 사람. */
   off?: boolean
   eager?: boolean
@@ -56,7 +56,7 @@ export function FilmFrame({
 }) {
   const { image } = talent.frames[number - 1]
   return (
-    <li className={styles.cell} data-off={off || undefined} style={style}>
+    <li className={styles.cell} data-featured={featured || undefined} data-off={off || undefined} style={style}>
       <Button
         variant="plain"
         size="none"
@@ -75,7 +75,7 @@ export function FilmFrame({
           decoding="async"
           draggable={false}
         />
-        {picked || marked ? <WaxRing seed={`${talent.id}-${number}`} /> : null}
+        {picked ? <WaxRing seed={`${talent.id}-${number}`} /> : null}
       </Button>
       <span aria-hidden="true" className={styles.edge}>
         <span>{number}</span>

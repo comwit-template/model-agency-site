@@ -13,7 +13,7 @@ import { WaxRing } from './wax-ring'
 const { sheet: copy, label } = siteCopy
 
 /** 화면 아래에 붙어 있는 줄. 키와 분야로 추리고, 동그라미 친 사람을 모아 보여 준다. */
-export function CastingBar({ talents, shown }: { talents: TalentView[]; shown: number }) {
+export function CastingBar({ talents, shown, home = false }: { talents: TalentView[]; shown: number; home?: boolean }) {
   const { fields } = useContent()
   const sheet = useSheet((state) => ({
     height: state.height,
@@ -30,10 +30,10 @@ export function CastingBar({ talents, shown }: { talents: TalentView[]; shown: n
     return talent ? [{ talent, image: talent.frames[number - 1]?.image ?? talent.portrait }] : []
   })
   return (
-    <div className={styles.bar} data-picked={picked.length > 0 || undefined}>
+    <div className={styles.bar} data-home={home || undefined}>
       <div className={styles.filters}>
         <div role="group" aria-label={copy.height}>
-          <span aria-hidden="true">{copy.height}</span>
+          <span aria-hidden="true">{copy.height}(cm)</span>
           {heights.map((height) => (
             <Button
               key={height}
@@ -73,7 +73,7 @@ export function CastingBar({ talents, shown }: { talents: TalentView[]; shown: n
           </Button>
         ) : null}
         <span role="status" className={styles.shown}>
-          {filtered ? (shown ? `${shown}명` : copy.none) : ''}
+          {filtered ? (shown ? `${shown}명` : '0명') : ''}
         </span>
       </div>
       {picked.length ? (
@@ -87,10 +87,10 @@ export function CastingBar({ talents, shown }: { talents: TalentView[]; shown: n
             ))}
           </span>
           <span className={styles.names}>{picked.map(({ talent }) => talent.name).join(', ')}</span>
-          <strong>{label.picks} 보기</strong>
+          <strong>후보 {picked.length}명 · {label.casting}</strong>
         </Link>
       ) : (
-        <p className={styles.hint}>{copy.hint}</p>
+        <p className={styles.hint}>{filtered && !shown ? copy.none : copy.hint}</p>
       )}
     </div>
   )

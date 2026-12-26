@@ -14,7 +14,11 @@
 .filters {
   display: flex;
   align-items: center;
-  gap: 22px;
+  gap: 16px;
+  min-width: 0;
+  overflow-x: auto;
+  scrollbar-width: none;
+  white-space: nowrap;
 }
 .filters > div {
   display: flex;
@@ -56,14 +60,17 @@
   display: none;
 }
 .hint {
-  color: var(--mute);
-  font-size: 13.5px;
+  flex-shrink: 0;
+  font-size: 14px;
   padding-right: var(--gutter);
 }
 .tray {
   display: flex;
   height: 100%;
   align-items: center;
+  min-width: 0;
+  flex-shrink: 0;
+  white-space: nowrap;
   gap: 16px;
   animation: rise 0.35s cubic-bezier(0.2, 0.7, 0.2, 1) both;
 }
@@ -89,13 +96,15 @@
 }
 .names {
   overflow: hidden;
-  max-width: 260px;
+  min-width: 0;
+  max-width: 160px;
   font-size: 14px;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
 .tray strong {
   display: grid;
+  flex-shrink: 0;
   height: 100%;
   background: var(--ink);
   color: #fff;
@@ -136,7 +145,7 @@
     padding-left: 10px;
   }
   .hint {
-    display: none;
+    padding: 0 var(--gutter) 10px;
   }
   .tray {
     height: 54px;
@@ -151,8 +160,49 @@
     padding: 0 22px;
   }
 }
+@media (min-width: 1181px) and (max-width: 1380px) {
+  .names {
+    display: none;
+  }
+  .faces > span:nth-last-child(n + 3) {
+    display: none;
+  }
+}
 @media (max-width: 800px) {
   .faces > span:not(:last-child) {
+    display: none;
+  }
+}
+
+@media (max-width: 740px) {
+  .filters {
+    display: grid;
+    height: auto;
+    padding-block: 4px;
+    gap: 0;
+    grid-template-columns: minmax(0, 1fr) auto auto;
+  }
+  .filters > div {
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .filters > div:nth-child(2) {
+    grid-column: 1 / -1;
+    grid-row: 2;
+  }
+  .filters button {
+    padding-inline: clamp(5px, 2vw, 10px);
+  }
+  .shown {
+    order: 0;
+    padding-inline: 4px 8px;
+  }
+  .tray strong {
+    padding-inline: 16px;
+  }
+}
+@media (max-width: 640px) {
+  .bar[data-home] .hint {
     display: none;
   }
 }

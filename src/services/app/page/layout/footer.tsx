@@ -6,6 +6,7 @@ import styles from '@/services/app/_components/site.module.css'
 
 export function Footer() {
   const { company } = useContent()
+  if (sampleSite && company.businessNumber === '000-00-00000') return null
   return (
     <footer className={styles.footer}>
       <address>
@@ -23,11 +24,6 @@ export function Footer() {
           </a>
         ) : null}
       </address>
-      {sampleSite ? (
-        <p className={styles.sample}>
-          회사와 모델은 모두 지어낸 견본이고 사진은 AI로 만들었어요.
-        </p>
-      ) : null}
     </footer>
   )
 }

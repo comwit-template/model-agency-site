@@ -12,7 +12,7 @@ export default function ApplyPage() {
   return (
     <div className={styles.page}>
       <header>
-        <h1>{siteCopy.label.apply}</h1>
+        <h1>모델 {siteCopy.label.apply}</h1>
         <p>{apply.body}</p>
         <ul className={styles.promise}>
           {siteCopy.promise.map((text) => (

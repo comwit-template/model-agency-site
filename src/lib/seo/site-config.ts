@@ -10,7 +10,7 @@ export const siteConfig = {
   /** Default title. */
   title: "Off Duty 오프 듀티 | 모델 에이전시",
   /** Default description for search results and OG. */
-  description: "카메라가 꺼진 뒤에 더 오래 보게 되는 얼굴들. 필름에서 마음에 드는 사람에게 동그라미를 치고 섭외를 문의하세요.",
+  description: "키와 활동 분야로 모델을 찾고, 프로필과 전신 사진을 비교해 여러 모델의 촬영 일정을 한 번에 문의할 수 있습니다.",
   /** OG image path: public/og.png (recommended: 1200×630). */
   ogImage: "/og.png",
   /** Content language/region (e.g. ko_KR, en_US). */

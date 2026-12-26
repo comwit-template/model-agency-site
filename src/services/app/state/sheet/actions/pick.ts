@@ -39,7 +39,7 @@ export const pickActions = action<SheetActions>(({ state }) => {
       if (same?.number === pick.number) return this.keep(picks.filter((one) => one !== same))
       if (same) return this.keep(picks.map((one) => (one === same ? pick : one)))
       if (picks.length >= PICK_LIMIT) {
-        toast.error(`후보는 ${PICK_LIMIT}명까지 모을 수 있어요.`)
+        toast.error(`후보는 ${PICK_LIMIT}명까지 선택할 수 있습니다.`)
         return
       }
       this.keep([...picks, pick])

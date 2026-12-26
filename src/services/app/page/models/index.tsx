@@ -23,7 +23,7 @@ export default function ModelsPage() {
           shown.map((item) => <Roll key={item.id} talent={item} />)
         ) : (
           <p className={styles.empty}>
-            {items.length ? siteCopy.sheet.none : '곧 모델을 소개할게요.'}
+            {items.length ? siteCopy.sheet.none : '현재 공개한 모델이 없습니다.'}
           </p>
         )}
       </div>

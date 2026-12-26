@@ -29,6 +29,10 @@
   justify-items: start;
   margin: 32px 0 40px;
 }
+.page header > a + picture {
+  display: block;
+  margin-top: 24px;
+}
 .page img {
   width: 100%;
   height: auto;

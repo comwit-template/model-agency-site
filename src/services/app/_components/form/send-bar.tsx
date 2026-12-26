@@ -21,11 +21,11 @@ export function SendBar({ children }: { children: string }) {
         disabled={inquiry.isSending}
         className={styles.submit}
       >
-        {inquiry.isSending ? '보내는 중…' : children}
+        {sampleSite ? '입력 내용 확인' : inquiry.isSending ? '보내는 중…' : children}
       </Button>
       {sampleSite ? (
         <p className={styles.quiet}>
-          견본 사이트예요. 적은 내용은 이 브라우저에만 남고 실제로 접수되지 않아요.
+          입력 내용은 이 브라우저에만 남습니다. 에이전시로 전송되지 않으며 실제 접수는 없습니다.
         </p>
       ) : null}
     </div>

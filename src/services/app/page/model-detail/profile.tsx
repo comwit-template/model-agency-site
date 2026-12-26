@@ -34,7 +34,7 @@ export function Profile({ talent }: { talent: TalentView }) {
         <dl>
           <div>
             <dt>{siteCopy.sheet.height}</dt>
-            <dd data-number>{height}</dd>
+            <dd data-number>{height} cm</dd>
           </div>
           {sizes.map(({ label, value }) => (
             <div key={label}>
@@ -55,9 +55,9 @@ export function Profile({ talent }: { talent: TalentView }) {
         ) : null}
         <div className={styles.actions}>
           <Button variant="plain" size="none" aria-pressed={Boolean(pick)} onClick={circle}>
-            {pick ? '동그라미 지우기' : '후보에 동그라미'}
+            {pick ? '섭외 후보에서 제외' : '섭외 후보에 추가'}
           </Button>
-          {pick ? <Link href="/picks">{siteCopy.label.picks} 보기</Link> : null}
+          {pick ? <Link href="/picks">{siteCopy.label.casting}</Link> : null}
         </div>
       </div>
     </section>

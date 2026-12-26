@@ -9,8 +9,8 @@ const line = (max: number) =>
     .string()
     .trim()
     .min(1, '비어 있는 칸이 있어요.')
-    .max(max, `${max}자까지 쓸 수 있어요.`)
-const optional = (max: number) => z.string().trim().max(max, `${max}자까지 쓸 수 있어요.`)
+    .max(max, `${max}자까지 입력할 수 있습니다.`)
+const optional = (max: number) => z.string().trim().max(max, `${max}자까지 입력할 수 있습니다.`)
 const link = z.string().max(500).regex(/^(https:\/\/|\/[^/])/, '사진 주소가 올바르지 않아요.')
 
 export const photoSchema = z.object({
@@ -102,7 +102,7 @@ export const talentSchema = z.object({
         image: photoSchema,
         /** 첫 화면의 필름에 넣을 칸. */
         home: z.boolean(),
-        /** 처음 온 손님에게 동그라미를 쳐서 보여 줄 칸. 여러 칸이면 맨 앞 하나만 쓴다. */
+        /** 첫 화면에 우선 노출할 칸. 여러 칸이면 맨 앞 하나만 쓴다. */
         mark: z.boolean(),
       }),
     )
@@ -141,10 +141,10 @@ const phone = z
   .transform(formatPhone)
   .pipe(z.string().regex(/^0\d{1,2}-\d{3,4}-\d{4}$/, '연락받을 번호를 확인해 주세요.'))
 const sender = {
-  name: z.string().trim().min(1, '이름을 적어 주세요.').max(20, '20자까지 쓸 수 있어요.'),
+  name: z.string().trim().min(1, '이름을 적어 주세요.').max(20, '20자까지 입력할 수 있습니다.'),
   phone,
   email: z.union([z.literal(''), z.email('이메일 주소를 확인해 주세요.').max(100)]),
-  agreed: z.literal(true, '동의가 필요해요.'),
+  agreed: z.literal(true, '동의가 필요합니다.'),
 }
 
 /** 태어난 해로 세는 나이. 생일을 받지 않으므로 해가 바뀔 때 한 살씩 센다. */
@@ -156,7 +156,7 @@ const YOUNGEST = 15
 /** 후보 목록에서 보내는 섭외 문의. */
 export const castingSchema = z.object({
   kind: z.literal('casting'),
-  talents: z.array(talentId).min(1, '동그라미 친 사람이 없어요.').max(PICK_LIMIT),
+  talents: z.array(talentId).min(1, '섭외 후보를 선택해 주세요.').max(PICK_LIMIT),
   /** 정하지 않았으면 open. */
   date: z
     .string()
@@ -167,7 +167,7 @@ export const castingSchema = z.object({
   fields: z.array(z.string().trim().min(1).max(12)).min(1, '분야를 골라 주세요.').max(10),
   place: optional(40),
   company: optional(40),
-  note: z.string().trim().min(1, '어떤 촬영인지 적어 주세요.').max(1000, '1000자까지 쓸 수 있어요.'),
+  note: z.string().trim().min(1, '어떤 촬영인지 적어 주세요.').max(1000, '1000자까지 입력할 수 있습니다.'),
   ...sender,
 })
 /** 모델 지원. */
@@ -184,9 +184,9 @@ export const applySchema = z
     /** 미성년자만. */
     guardian: z
       .object({
-        name: z.string().trim().min(1, '보호자 이름을 적어 주세요.').max(20, '20자까지 쓸 수 있어요.'),
+        name: z.string().trim().min(1, '보호자 이름을 적어 주세요.').max(20, '20자까지 입력할 수 있습니다.'),
         phone,
-        agreed: z.literal(true, '보호자 동의가 필요해요.'),
+        agreed: z.literal(true, '보호자 동의가 필요합니다.'),
       })
       .nullable(),
     note: optional(1000),
@@ -200,7 +200,7 @@ export const applySchema = z
 export const contactSchema = z.object({
   kind: z.literal('contact'),
   company: optional(40),
-  note: z.string().trim().min(1, '남길 말을 적어 주세요.').max(1000, '1000자까지 쓸 수 있어요.'),
+  note: z.string().trim().min(1, '문의 내용을 적어 주세요.').max(1000, '1000자까지 입력할 수 있습니다.'),
   ...sender,
 })
 export const inquirySchema = z.discriminatedUnion('kind', [castingSchema, applySchema, contactSchema])

@@ -33,7 +33,7 @@ async function _create(input: InquiryInput, photoTypes: UploadType[]): Promise<C
     inquiryRepository.countSince(since),
   ])
   if (samePhone >= PER_PHONE || all >= PER_SITE)
-    throw new ActionError('지금은 문의를 더 받을 수 없어요. 이메일로 문의해 주세요.')
+    throw new ActionError('지금은 추가 접수가 어렵습니다. 이메일로 문의해 주세요.')
 
   const { kind, name, phone, email, note } = parsed.data
   const id = await inquiryRepository.create({
@@ -80,15 +80,15 @@ async function readDetails(input: InquiryInput): Promise<InquiryDetails> {
   }
   const { date, fields, place, company } = input
   if (date !== 'open' && date < kstToday())
-    throw new ActionError('지난 날짜예요. 촬영 날짜를 다시 골라 주세요.')
+    throw new ActionError('지난 날짜는 선택할 수 없습니다. 촬영 날짜를 다시 골라 주세요.')
   const [site, found] = await Promise.all([
     siteRepository.find(),
     talentRepository.findPublished(input.talents),
   ])
   if (!fields.every((field) => site?.fields.includes(field)))
-    throw new ActionError('고를 수 있는 분야가 바뀌었어요. 새로고침하고 다시 골라 주세요.')
+    throw new ActionError('촬영 분야가 변경됐습니다. 새로고침하고 다시 골라 주세요.')
   if (found.length !== new Set(input.talents).size)
-    throw new ActionError('지금은 볼 수 없는 모델이 있어요. 새로고침하고 후보를 다시 확인해 주세요.')
+    throw new ActionError('현재 공개하지 않는 모델이 포함돼 있습니다. 새로고침하고 후보를 다시 확인해 주세요.')
   return {
     date,
     fields,

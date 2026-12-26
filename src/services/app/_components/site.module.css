@@ -16,6 +16,7 @@
 }
 .site main {
   flex: 1;
+  padding-bottom: 32px;
 }
 
 .bar {
@@ -102,9 +103,6 @@
 .footer a:hover {
   color: var(--ink);
 }
-.sample {
-  grid-column: 1 / -1;
-}
 
 @media (max-width: 800px) {
   .site {
@@ -141,8 +139,8 @@
     letter-spacing: 0.08em;
   }
   .nav a {
-    font-size: 13.5px;
-    padding: 0 6px;
+    font-size: 13px;
+    padding: 0 4px;
   }
 }
 @media (prefers-reduced-motion: reduce) {

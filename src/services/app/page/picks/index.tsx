@@ -22,14 +22,14 @@ export default function PicksPage() {
   if (inquiry.sent?.input.kind === 'casting')
     return (
       <div className={styles.sent}>
-        <h1 className="sr-only">{siteCopy.label.picks}</h1>
+        <h1 className="sr-only">{siteCopy.label.casting}</h1>
         <Sent sent={inquiry.sent} />
       </div>
     )
   return (
     <div className={styles.page}>
       <h1>
-        {siteCopy.label.picks} {ready ? <span>{picked.length}</span> : null}
+        {siteCopy.label.casting} {ready ? <span>{picked.length}명</span> : null}
       </h1>
       {picked.length ? (
         <>
@@ -38,8 +38,8 @@ export default function PicksPage() {
         </>
       ) : ready ? (
         <div className={styles.empty}>
-          <p>아직 동그라미 친 사람이 없어요.</p>
-          <Link href="/">필름에서 고르기</Link>
+          <p>선택한 섭외 후보가 없습니다.</p>
+          <Link href="/">섭외 후보 고르기</Link>
         </div>
       ) : (
         <div className={styles.empty} />

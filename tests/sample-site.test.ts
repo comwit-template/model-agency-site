@@ -61,7 +61,7 @@ it('자리마다 사진 비율이 맞고, 가로로 넓은 사진에는 휴대�
     expect(phone.height).toBeGreaterThan(phone.width)
 })
 
-it('첫 화면의 필름은 다섯 줄로 고르게 나뉘고 동그라미는 하나다', () => {
+it('첫 화면의 필름은 다섯 줄로 고르게 나뉘고 우선 노출할 칸은 하나다', () => {
   const set = (change: Partial<TalentView['frames'][number]>, list = talents) =>
     list.map((talent) => ({
       ...talent,

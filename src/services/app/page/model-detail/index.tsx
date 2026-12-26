@@ -33,7 +33,7 @@ export default function ModelDetail() {
 function NotFound() {
   return (
     <div className={styles.missing}>
-      <h1>없는 페이지예요</h1>
+      <h1>모델을 찾을 수 없습니다</h1>
       <Link href="/models">모델 모두 보기</Link>
     </div>
   )
